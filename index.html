@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manjunath Portfolio</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+.about-details {
+  margin-top: 20px;
+  padding: 20px;
+  background: #1e1e1e;
+  border-radius: 10px;
+  line-height: 1.8;
+  box-shadow: 0 0 10px rgba(0,255,204,0.2);
+}
+.about-details p {
+  margin: 8px 0;
+  font-size: 16px;
+}
+.about-details strong {
+  color: #00ffcc;
+}
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f5f5f5;
+      display: flex;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      left: 0;
+      top: 0;
+      width: 220px;
+      height: 100%;
+      background: #1e1e1e;
+      text-align: center;
+      padding: 30px 10px;
+    }
+
+    .sidebar img {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      border: 3px solid #00ffcc;
+      margin-bottom: 20px;
+    }
+
+    .sidebar h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #00ffcc;
+    }
+
+    .sidebar p {
+      font-size: 14px;
+      color: #aaa;
+      margin-bottom: 30px;
+    }
+
+    .sidebar nav a {
+      display: block;
+      margin: 15px 0;
+      color: #f5f5f5;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .sidebar nav a:hover {
+      color: #00ffcc;
+    }
+
+    /* Content */
+    .content {
+
+      padding: 40px;
+      width: 100%;
+    }
+
+    section {
+      min-height: 100vh;
+      padding: 40px 20px;
+      max-width: 1000px;
+      margin: auto;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    h2 {
+      font-size: 28px;
+      border-left: 5px solid #00ffcc;
+      padding-left: 12px;
+      margin-bottom: 20px;
+    }
+
+    /* Resume Button */
+    .resume-btn {
+      display: inline-block;
+      padding: 12px 20px;
+      background: #00ffcc;
+      color: #121212;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 30px;
+      transition: 0.3s;
+    }
+    .resume-btn:hover {
+      background: #00ffaa;
+      box-shadow: 0 0 12px #00ffcc;
+    }
+
+    /* Skills Progress Bars */
+    .skill {
+      margin-bottom: 20px;
+    }
+
+    .skill-name {
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+
+    .progress-bar {
+      background: #333;
+      border-radius: 20px;
+      overflow: hidden;
+      height: 20px;
+      width: 100%;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00ffcc, #00ffaa);
+      text-align: right;
+      padding-right: 10px;
+      font-size: 12px;
+      color: #121212;
+      font-weight: bold;
+      line-height: 20px;
+      border-radius: 20px;
+    }
+
+    /* Projects */
+    .project {
+      background: #1e1e1e;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 12px #00ffcc;
+    }
+
+    /* Certifications */
+    .cert-list {
+      list-style: none;
+      padding-left: 0;
+    }
+    .cert-list li {
+      background: #1e1e1e;
+      margin-bottom: 15px;
+      padding: 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .cert-list li:hover {
+      background: #222;
+      transform: translateY(-5px);
+      box-shadow: 0 0 12px #00ffcc;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      padding-top: 60px;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.9);
+    }
+    .modal-content {
+      margin: auto;
+      display: block;
+      max-width: 80%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #00ffcc;
+    }
+    iframe, .modal-content img {
+      width: 100%;
+      height: 80vh;
+      border-radius: 10px;
+    }
+    .close {
+      position: absolute;
+      top: 20px;
+      right: 40px;
+      color: #fff;
+      font-size: 35px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .close:hover {
+      color: #00ffcc;
+    }
+
+    /* Contact Section */
+    .contact-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .contact-card {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.3s;
+    }
+
+    .contact-card:hover {
+      background: #222;
+      transform: translateY(-5px);
+    }
+
+    .contact-card i {
+      font-size: 22px;
+      color: #00ffcc;
+    }
+
+    .contact-card a {
+      color: #f5f5f5;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .contact-card a:hover {
+      color: #00ffaa;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #1e1e1e;
+      color: #aaa;
+      margin-top: 40px;
+    }
+    #home p {
+  font-size: 26px;   /* You can increase more like 22px or 24px */
+  line-height: 1.6;
+  color:white
+}
+
+#home::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);  /* Dark overlay */
+  z-index: 0;
+}
+
+#home * {
+  position: relative;
+  z-index: 1;
+}
+/* Courses Section */
+.course-card {
+  background: #1e1e1e;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 0 10px rgba(0,255,204,0.2);
+}
+
+.course-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 0 15px #00ffcc;
+}
+
+.course-card h3 {
+  color: #00ffcc;
+  margin-bottom: 10px;
+}
+
+.course-card p {
+  font-size: 15px;
+  color: #ccc;
+}
+
+.course-org {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #aaa;
+}
+/* Offer Letter Layout */
+.offer-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.offer-left i {
+  font-size: 40px;
+  color: #00ffcc;
+}
+
+.offer-right h3 {
+  margin-bottom: 8px;
+}
+
+.verified-badge {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: #00ffaa;
+  font-weight: bold;
+}
+
+/* Extra Hover Effect */
+.offer-card:hover {
+  border: 1px solid #00ffcc;
+  box-shadow: 0 0 20px #00ffcc;
+}
+
+    /* Responsive */
+    @media(max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+      }
+      .content {
+        margin-left: 0;
+      }
+      .contact-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <img src="profile.png" alt="Profile">
+    <h1>Manjunath B J</h1>
+    <p>ECE | Data Science| SoftWare</p>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#courses">courses</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <!-- Home -->
+    <section id="home">
+      <h2>Welcome</h2>
+      <p><ul><h2>My name is Manjunath B J, and I completed my Bachelor of Engineering in Electronics and Communication Engineering from Adichunchanagiri Institute of Technology with a CGPA of 8.77.</h2></ul><br/>
+
+<ul><h2>Although my academic background is in Electronics, I developed a strong interest in software development and machine learning. I learned Python, SQL, HTML, CSS, Django, and machine learning technologies such as NumPy, Pandas, Scikit-learn, and TensorFlow.</h2></ul><br/>
+
+<ul><h2>I completed an ML and AI internship, where I worked on Python-based applications, data analysis, and machine learning projects using libraries like NumPy, Pandas, and Scikit-learn.</h2></ul><br/>
+
+<ul><h2>I have built projects such as a Diabetes Prediction System, Battery Health Prediction Using Machine Learning, and OCT Eye Disease Classification, which helped me gain practical experience in data preprocessing, model development, and deploying machine learning applications.
+I enjoy solving problems, learning new technologies, and working in a team. My goal is to start my career as a Python Developer or AI/ML Engineer, where I can contribute to real-world projects while continuously improving my technical skills.</h2></ul><br/></p>
+    </section>
+
+    <!-- About -->
+<!-- About -->
+<section id="about">
+  <h2>About Me</h2>
+  <h3>
+    I have completed My final Year Engineering.
+</h3>
+
+  <div class="about-details">
+    <p><strong>Date of Birth:</strong> 30th April 2004</p>
+    <p><strong>Address:</strong> Boovanahalli ,Mandya, Karnataka, India</p>
+    <p><strong>Languages Known:</strong>  Kannada(native),English, Hindi</p>
+    <p><strong>College:</strong> Adichunchanagiri Institute of Technology (AIT), Chikkamagaluru</p>
+    <p><strong>Internship:</strong>Palle Techologies pvt ltd, Bengaluru</p>
+  </div>
+
+  <br>
+  <a href="Manjunath(BJ) (1).pdf" download class="resume-btn">Download Resume</a>
+</section>
+
+
+    <!-- Skills -->
+    <section id="skills">
+      <h2>Skills</h2>
+      <div class="skill">
+        <div class="skill-name">Python</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 90%;">90%</div>
+        </div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">SQL</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 80%;">80%</div>
+        </div>
+      </div>
+      <div class="skill">
+        <div class="skill-name">Oops</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 90%;">90%</div>
+        </div>
+      </div>
+            <div class="skill">
+        <div class="skill-name">HTML/CSS</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 60%;">60%</div>
+        </div>
+      </div>
+            <div class="skill">
+        <div class="skill-name">Djnago</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 50%;">50%</div>
+        </div>
+      </div>
+            <div class="skill">
+        <div class="skill-name">AI/ML</div>
+        <div class="progress-bar">
+          <div class="progress-fill" style="width: 65%;">65%</div>
+        </div>
+      </div>
+    </section>
+
+
+<section id="courses">
+  <h2>Education & Training</h2>
+
+  <!-- Course Card -->
+  <div class="course-card">
+    <h3>Data Science Program</h3>
+    <p>Currently learning Python, Machine Learning, SQL, and Data Analysis.</p>
+    <span class="course-org">2026</span>
+  </div>
+
+  <!-- Offer Letter Card -->
+  <div class="course-card offer-card" onclick="openCertModal('datascience-offer.pdf')">
+    <div class="offer-left">
+      <i class="fas fa-file-alt"></i>
+    </div>
+
+    <div class="offer-right">
+      <h3>Offer Letter – AI/ML</h3>
+      <p>Official admission confirmation document for the Data Science program.</p>
+      <span class="verified-badge">✔ Verified Document</span>
+    </div>
+  </div>
+
+</section>
+
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="project" onclick="openProjectModal(['fan1.jpg','fan2.jpg','fan3.jpg','fan4.jpg'])">
+        <h3>Automatic Fan Speed Control using Arduino</h3><br/>
+        <p>    
+<ul>
+        <li>Developed an automatic fan speed control system using Arduino UNO.</li>
+        <li>Used a temperature sensor (LM35/DHT11) to continuously monitor the surrounding temperature.</li>
+        <li>Collected real-time temperature data and sent it to the Arduino for processing.</li>
+        <li>Compared the measured temperature with predefined threshold values.</li>
+        <li>Generated a PWM (Pulse Width Modulation) signal to control the fan speed.</li>
+        <li>Used an L293D/L298N motor driver to drive the DC fan safely.</li>
+        <li>Increased the fan speed automatically as the temperature increased.</li>
+        <li>Reduced the fan speed when the temperature decreased to save energy.</li>
+        <li>Tested the system under different temperature conditions for reliable performance.</li>
+        <li>Suitable for applications such as computer cooling, battery cooling, smart homes, and industrial automation.</li>
+</ul></p>
+      </div>
+    
+      <div class="project" onclick="openProjectModal(['battery.jpg'])">
+        <h3>Battery Health Prediction using Machine Learning</h3><br/>
+        <p>
+<ul>
+    <li>Developed a machine learning system to predict battery health using real-time battery data.</li>
+    <li>Collected battery parameters using a Temperature Sensor (one-wire), Current Sensor (ACS712), Voltage Sensor, and ESP32.</li>
+    <li>Performed data preprocessing, feature engineering, and exploratory data analysis to improve data quality.</li>
+    <li>Used Python, NumPy, Pandas, and Scikit-learn for data analysis and model development.</li>
+    <li>Implemented the Random Forest algorithm to predict battery health accurately.</li>
+    <li>Evaluated the model using Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.</li>
+    <li>Analyzed the relationship between temperature, voltage, current, and battery health.</li>
+    <li>Reduced manual battery inspection by providing automated health prediction.</li>
+    <li>Improved the reliability of battery monitoring through data-driven machine learning techniques.</li>
+    <li>The project can be applied to electric vehicles, battery management systems, renewable energy storage, and IoT-based monitoring systems.</li>
+</ul></p>
+      </div>
+<div class="project" onclick="openProjectModal(['image.png'])">
+        <h3>Diabetes Prediction and Healthcare Analysis System</h3><br/>
+        <p>
+<ul>
+    <li>Developed a machine learning-based web application to predict diabetes using patient health parameters.</li>
+    <li>Collected and analyzed healthcare data to identify patterns related to diabetes prediction.</li>
+    <li>Performed data preprocessing, feature engineering, and exploratory data analysis to improve data quality.</li>
+    <li>Implemented the Random Forest algorithm using Scikit-learn for accurate diabetes prediction.</li>
+    <li>Used Python, NumPy, Pandas, and Scikit-learn for data analysis and model development.</li>
+    <li>Evaluated the model using Accuracy, Precision, Recall, F1-Score, and Confusion Matrix.</li>
+    <li>Developed a Flask-based web application with an HTML and CSS user interface.</li>
+    <li>Enabled users to enter health parameters and receive real-time diabetes prediction results.</li>
+    <li>Improved prediction reliability through feature selection and machine learning workflows.</li>
+    <li>The project can assist healthcare professionals in early diabetes risk assessment and decision-making.</li>
+</ul>
+</p>
+
+      </div>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications">
+      <h2>Certifications & Internships</h2>
+      <ul class="cert-list">
+        <li onclick="openCertModal('aws-cert.pdf')">AWS Academy Graduate – Cloud Architecting (AWS Academy, Jul 2025)</li>
+        <li onclick="openCertModal('antenna-cert.jpg')">5-Day Student Development Program on Antenna Design & Optimization using AI (Smartbeam Resonetics, Sep 2025)</li>
+        <li onclick="openCertModal('embrizon-internship.pdf')">Internship – Embrizon Technology (2025)<br>
+          <span style="font-size:14px; color:#aaa;">Worked on real-time projects in software development and gained exposure in cloud computing & full-stack development.</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Modals -->
+    <!-- Certification Modal -->
+    <div id="certModal" class="modal">
+      <span class="close" onclick="closeCertModal()">&times;</span>
+      <div class="modal-content">
+        <iframe id="certFrame"></iframe>
+        <img id="certImage" style="display:none;" />
+      </div>
+    </div>
+
+    <!-- Project Modal -->
+    <div id="projectModal" class="modal">
+      <span class="close" onclick="closeProjectModal()">&times;</span>
+      <div class="modal-content">
+        <img id="projectImage" src="" alt="Project Image">
+        <div style="text-align:center; margin-top:10px;">
+          <button onclick="prevImage()" style="padding:8px 15px; margin-right:10px;">⬅ Prev</button>
+          <button onclick="nextImage()" style="padding:8px 15px;">Next ➡</button>
+        </div>
+      </div>
+    </div>
+
+  <!-- Contact -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-info">
+    <div class="contact-card">
+      <i class="fas fa-envelope"></i>
+      <div>
+        <strong>Email</strong><br>
+        <a href="mailto:manjunathbj78@gmail.com">manjunathbj78@gmail.com</a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fas fa-phone"></i>
+      <div>
+        <strong>Phone</strong><br>
+        <a href="tel:+919353509297">+91 9353509297</a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fab fa-linkedin"></i>
+      <div>
+        <strong>LinkedIn</strong><br>
+        <a href="https://linkedin.com/in/manjunathbjagadish" target="_blank">
+          linkedin.com/in/manjunathbjagadish
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fab fa-github"></i>
+      <div>
+        <strong>GitHub</strong><br>
+        <a href="https://github.com/ManjunathBJ568" target="_blank">
+          github.com/ManjunathBJ568
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-card">
+      <i class="fab fa-instagram"></i>
+      <div>
+        <strong>Instagram</strong><br>
+        <a href="https://instagram.com/Manjunathbj_" target="_blank">
+          @Manjunathbj_
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <br><br>
+  <div class="contact-card" style="flex-direction: column; align-items: stretch;">
+    <h3 style="margin-bottom:15px; color:#00ffcc; text-align:center;">Send me a Message</h3>
+    <form action="https://formspree.io/f/mdklbrgq" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required style="margin-bottom:10px; padding:10px; border-radius:6px; border:none; background:#2a2a2a; color:#f5f5f5;">
+      <input type="email" name="email" placeholder="Your Email" required style="margin-bottom:10px; padding:10px; border-radius:6px; border:none; background:#2a2a2a; color:#f5f5f5;">
+      <textarea name="message" placeholder="Your Message" rows="5" required style="margin-bottom:10px; padding:10px; border-radius:6px; border:none; background:#2a2a2a; color:#f5f5f5;"></textarea>
+      <button type="submit" style="padding:12px; border:none; border-radius:6px; background:#00ffcc; color:#121212; font-weight:bold; cursor:pointer; transition:0.3s;">Send</button>
+    </form>
+  </div>
+</section>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2025 Manjunath. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Script -->
+  <script>
+    // Certificates Modal
+    function openCertModal(file) {
+      let modal = document.getElementById("certModal");
+      let frame = document.getElementById("certFrame");
+      let img = document.getElementById("certImage");
+
+      if (file.endsWith(".pdf")) {
+        frame.style.display = "block";
+        img.style.display = "none";
+        frame.src = file;
+      } else {
+        frame.style.display = "none";
+        img.style.display = "block";
+        img.src = file;
+      }
+
+      modal.style.display = "block";
+    }
+
+    function closeCertModal() {
+      document.getElementById("certModal").style.display = "none";
+      document.getElementById("certFrame").src = "";
+      document.getElementById("certImage").src = "";
+    }
+
+    // Projects Modal (Gallery)
+    let projectImages = [];
+    let currentIndex = 0;
+
+    function openProjectModal(images) {
+      projectImages = images;
+      currentIndex = 0;
+      document.getElementById("projectModal").style.display = "block";
+      document.getElementById("projectImage").src = projectImages[currentIndex];
+    }
+
+    function closeProjectModal() {
+      document.getElementById("projectModal").style.display = "none";
+      document.getElementById("projectImage").src = "";
+    }
+
+    function nextImage() {
+      if (projectImages.length > 0) {
+        currentIndex = (currentIndex + 1) % projectImages.length;
+        document.getElementById("projectImage").src = projectImages[currentIndex];
+      }
+    }
+
+    function prevImage() {
+      if (projectImages.length > 0) {
+        currentIndex = (currentIndex - 1 + projectImages.length) % projectImages.length;
+        document.getElementById("projectImage").src = projectImages[currentIndex];
+      }
+    }
+  </script>
+
+</body>
+</html>
